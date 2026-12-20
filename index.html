@@ -182,7 +182,7 @@ body.viewer .adm{display:none!important}
   </div>
   <div class="sec adm"><h3>GENERATE</h3>
     <label>Layout seed</label><input type="number" id="c-seed">
-    <label>Size scale (m per planet unit)</label><div class="rng"><input type="range" id="c-mpu" min="30" max="200" step="5"><span></span></div>
+    <label>Size scale (m per planet unit)</label><div class="rng"><input type="range" id="c-mpu" min="30" max="600" step="5"><span></span></div>
     <label>Density</label><div class="rng"><input type="range" id="c-dens" min="0.4" max="1.6" step="0.05"><span></span></div>
     <div class="row"><button id="c-newseed">⚄ New Layout</button><button id="c-regen">Rebuild</button></div>
     <div class="row"><button id="c-clear">Clear Buildings</button></div>
@@ -457,29 +457,30 @@ function lineAt(P,dist){let acc=0;for(let i=1;i<P.length;i++){const[ax,ay]=P[i-1
 const lineLen=P=>{let s=0;for(let i=1;i<P.length;i++)s+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);return s};
 let BPC=null,BPK=null;
 function compileBP(bp){if(BPK===bp&&BPC)return BPC;const r=rng((+bp.seed||1)+77),labels=[];
-  const poly=(f,e,wob,sc)=>{const pts=f.pts.map(ll),E=f.edge??e,Wb=f.wobble??wob;if(f.name||f.label)labels.push({at:f.label?ll(f.label):null,pts,text:f.name||'',sub:f.sub||'',kind:f.kind||'land'});return{pts,e:E,wob:Wb,sc:f.scale??sc,bb:bbOf(pts,E+Wb+1)}};
+  const poly=(f,e,wob,sc)=>{const pts=f.pts.map(ll),E=f.edge??e,Wb=f.wobble??wob;if(f.name||f.label)labels.push({at:f.label?ll(f.label):null,pts,text:f.name||'',sub:f.sub||'',kind:f.kind||'land'});return{pts,e:E,wob:Wb,sc:f.scale??sc,det:f.detail??(f.kind==='water'?0:1),bb:bbOf(pts,E+Wb*(1+.85*(f.detail??1))+1)}};
   const land=(bp.land||[]).map(f=>poly(f,5,7,38)),water=(bp.water||[]).map(f=>poly({...f,kind:f.kind||'water'},2.5,2.5,25));
   for(const ch of bp.islands||[]){const line=ch.line.map(ll),tot=lineLen(line),n=ch.count||8,[s0,s1]=ch.size||[1.5,4];
     if(ch.name)labels.push({at:ch.label?ll(ch.label):null,pts:line,text:ch.name,sub:ch.sub||'',kind:'islands'});
-    for(let i=0;i<n;i++){const t=clamp((i+.5+(r()-.5)*.7)/n,0,1),[px,py,nx,ny]=lineAt(line,t*tot),off=(r()-.5)*2*(ch.spread??3),cx=px+nx*off,cy=py+ny*off,rad=s0+r()*(s1-s0),k=7+(r()*4|0),pts=[];
-      for(let q=0;q<k;q++){const a=q/k*6.2832,rr=rad*(.6+.55*r());pts.push([cx+Math.cos(a)*rr*1.15,cy+Math.sin(a)*rr])}land.push({pts,e:1.4,wob:1.2,sc:9,bb:bbOf(pts,3)})}}
+    for(let i=0;i<n;i++){const t=clamp((i+.5+(r()-.5)*.7)/n,0,1),[px,py,nx,ny]=lineAt(line,t*tot),off=(r()-.5)*2*(ch.spread??3),cx=px+nx*off,cy=py+ny*off,rad=s0+Math.pow(r(),ch.vary??1)*(s1-s0),k=7+(r()*4|0)+(rad>4?4:0),pts=[];
+      const el=.75+r()*.8,rot=r()*3.14;for(let q=0;q<k;q++){const a=q/k*6.2832,rr=rad*(.6+.55*r()),ex=Math.cos(a)*rr*1.15*el,ey=Math.sin(a)*rr/el;pts.push([cx+ex*Math.cos(rot)-ey*Math.sin(rot),cy+ex*Math.sin(rot)+ey*Math.cos(rot)])}const wb=Math.min(2.5,.5+rad*.3);land.push({pts,e:Math.min(2,.8+rad*.15),wob:wb,sc:Math.max(5,rad*2.2),det:rad>3?1:0,bb:bbOf(pts,3+wb*2)})}}
   const ranges=(bp.ranges||[]).map(f=>{const pts=f.pts.map(ll),w=(f.width??6);if(f.name)labels.push({at:f.label?ll(f.label):null,pts,text:f.name,sub:f.sub||'',kind:'range'});return{pts,w,hgt:f.height??.22,bb:bbOf(pts,w*3)}});
   for(const l of labels){if(!l.at){if(l.kind==='range'||l.kind==='islands'){const P=l.pts,[x,y]=lineAt(P,lineLen(P)/2);l.at=[x,y]}else{const c=center({pts:l.pts});l.at=[c.x,c.y]}}}
   BPC={land,water,ranges,labels,seed:(+bp.seed||1)%9973};BPK=bp;return BPC}
-function bpH(x,y){const C=compileBP(S.bp),s=C.seed,n=fb3(x/55,y/55,s),n3=fb3(x/21,y/21,s+5);let Ll=0,Lw=0;
-  const sd=(p)=>{const wx=x+p.wob*(vnoise(x/p.sc,y/p.sc,1e6,s+11)-.5)*2,wy=y+p.wob*(vnoise(x/p.sc+31,y/p.sc+17,1e6,s+13)-.5)*2;return sstep(-p.e,p.e,polyDist(wx,wy,p.pts)*(inPoly(wx,wy,p.pts)?1:-1))};
-  for(const p of C.land){if(x<p.bb[0]||x>p.bb[2]||y<p.bb[1]||y>p.bb[3])continue;const v=sd(p);if(v>Ll){Ll=v;if(Ll>=1)break}}
+function bpH(x,y){const C=compileBP(S.bp),s=C.seed,n=fb3(x/55,y/55,s),n3=fb3(x/21,y/21,s+5);let Ll=0,Lw=0,dIn=-1e9;
+  const sd=(p)=>{let wx=x+p.wob*(vnoise(x/p.sc,y/p.sc,1e6,s+11)-.5)*2,wy=y+p.wob*(vnoise(x/p.sc+31,y/p.sc+17,1e6,s+13)-.5)*2;
+    if(p.det){const s2=p.sc/2.6,s3=p.sc/6.5,a2=p.wob*.55*p.det,a3=p.wob*.3*p.det;wx+=a2*(vnoise(x/s2+7,y/s2,1e6,s+15)-.5)*2+a3*(vnoise(x/s3+3,y/s3,1e6,s+17)-.5)*2;wy+=a2*(vnoise(x/s2,y/s2+9,1e6,s+19)-.5)*2+a3*(vnoise(x/s3,y/s3+5,1e6,s+21)-.5)*2}const dd=polyDist(wx,wy,p.pts)*(inPoly(wx,wy,p.pts)?1:-1);if(dd>dIn)dIn=dd;return sstep(-p.e,p.e,dd)};
+  for(const p of C.land){if(x<p.bb[0]||x>p.bb[2]||y<p.bb[1]||y>p.bb[3])continue;const v=sd(p);if(v>Ll)Ll=v}
   if(Ll>0)for(const p of C.water){if(x<p.bb[0]||x>p.bb[2]||y<p.bb[1]||y>p.bb[3])continue;const v=sd(p);if(v>Lw){Lw=v;if(Lw>=1)break}}
   const L=Ll*(1-Lw);let R=0;
   if(L>0)for(const g of C.ranges){if(x<g.bb[0]||x>g.bb[2]||y<g.bb[1]||y>g.bb[3])continue;const d=lineDist(x,y,g.pts);R+=g.hgt*Math.exp(-((d/g.w)**2))*(.75+.5*(n3-.5))}
-  const rel=S.bp.relief??1;return clamp(.3+.4*L+.16*(n-.5)*(1-.65*L*Math.min(1,rel))+L*(.03*n3*rel+R),0,1)}
+  const rel=S.bp.relief??1,rise=.07*clamp(dIn/40,0,1);return clamp(.3+.4*L+.16*(n-.5)*(1-.65*L*Math.min(1,rel))+L*(.03*n3*rel+R+rise),0,1)}
 function meander(P,amp,seed){const pts=resample(P,3),n=pts.length;if(n<3)return P.map(p=>[f1(p[0]),f1(p[1])]);
   return pts.map((p,i)=>{if(i===0||i===n-1)return[f1(p[0]),f1(p[1])];const a=pts[i-1],b=pts[i+1],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,o=(vnoise(i/7,0,1e6,seed)-.5)*2*amp*Math.min(1,i/4,(n-1-i)/4);
     return[f1(p[0]-dy/L*o),f1(p[1]+dx/L*o)]}).filter((p,i)=>i%2===0||i===n-1)}
 function buildBP(bp){if(!bp||typeof bp!=='object')throw new Error('Blueprint is empty');closeCity();pushUndo();
   const seed=Math.abs(parseInt(bp.seed))||1,r=rng(seed);S.bp=bp;S.bpEdited=false;BPK=null;S.seed=seed;
   const h=new Float32Array(GW*GH);for(let j=0;j<GH;j++)for(let i=0;i<GW;i++)h[j*GW+i]=bpH((i+.5)*CS,(j+.5)*CS);S.h=h;S.sea=.5;S.objs=[];uid=1;sel=null;
-  if(bp.name)S.name=S.an=String(bp.name).toUpperCase();if(bp.mpu)S.mpu=clamp(+bp.mpu,30,200);
+  if(bp.name)S.name=S.an=String(bp.name).toUpperCase();if(bp.mpu)S.mpu=clamp(+bp.mpu,30,1000);
   for(const f of bp.ranges||[])if(f.peaks!==false){const P=f.pts.map(ll),w=f.width??6,rs=resample(P,f.spacing??5.5),pk=f.peak??6;
     for(let i=0;i<rs.length;i++){const a=rs[Math.max(0,i-1)],b=rs[Math.min(rs.length-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L;
       for(let q=0;q<(f.rows??2);q++){const off=(r()-.5)*w*1.3,x=rs[i][0]+nx*off+(r()-.5)*2,y=rs[i][1]+ny*off+(r()-.5)*2;if(hAt(x,y)<=S.sea)continue;
@@ -664,11 +665,17 @@ function delObj(id){S.objs=S.objs.filter(o=>o.id!==id);if(sel===id)sel=null;chan
 /* ---------- view ---------- */
 let svgW=0;function pxK(){if(!svgW)svgW=svg.getBoundingClientRect().width||1000;return view.w/svgW}
 function updateWPat(){const r=svg.getBoundingClientRect(),u=view.w/(r.width||1000);$('#wpat').setAttribute('patternTransform',`translate(${f2(view.x)} ${f2(view.y)}) scale(${u.toFixed(5)})`)}
-function applyView(){svg.setAttribute('viewBox',`${view.x} ${view.y} ${view.w} ${view.h}`);updateWPat();$('#f-zoom').textContent=(W/view.w).toFixed(1)+'×'}
+function applyView(){clampView();svg.setAttribute('viewBox',`${view.x} ${view.y} ${view.w} ${view.h}`);updateWPat();{const rw=svg.getBoundingClientRect().width||1000;$('#f-zoom').textContent=(coverS()*rw/view.w).toFixed(1)+'×'}}
 let zr=0;function zoomDeps(){if(zr)return;zr=requestAnimationFrame(()=>{zr=0;renderGrid();if(mode==='city')renderCityZoom();else renderObjs()})}
-function fitView(){const r=svg.getBoundingClientRect();if(!r.width)return;const a=r.height/r.width,[W,H]=dims();
-  const ru=54/r.width,rv=17/r.height;if(a>H/W){view.w=W*(1.03+ru*1.1);view.h=view.w*a}else{view.h=H*(1.05+rv*2);view.w=view.h/a}view.x=W/2-view.w/2-view.w*ru/2;view.y=H/2-view.h/2-view.h*rv/2;applyView();zoomDeps()}
-function zoomAt(f,px,py){const nw=clamp(view.w*f,mode==='city'?25:60,dims()[0]*2.5);f=nw/view.w;view.x=px-(px-view.x)*f;view.y=py-(py-view.y)*f;view.w=nw;view.h*=f;applyView();zoomDeps()}
+const RUL=[54,17];
+function coverS(){const r=svg.getBoundingClientRect(),[DW,DH]=dims();return Math.min(DW/Math.max(1,r.width-RUL[0]),DH/Math.max(1,r.height-RUL[1]))}
+function clampView(){const r=svg.getBoundingClientRect();if(!r.width||!r.height)return;const[DW,DH]=dims(),mx=coverS()*r.width;
+  if(view.w>mx){const cx=view.x+view.w/2,cy=view.y+view.h/2;view.w=mx;view.h=mx*r.height/r.width;view.x=cx-view.w/2;view.y=cy-view.h/2}
+  const s=view.w/r.width,mnx=-RUL[0]*s,mxx=DW-view.w,mny=-RUL[1]*s,mxy=DH-view.h;
+  view.x=mxx<mnx?(mnx+mxx)/2:clamp(view.x,mnx,mxx);view.y=mxy<mny?(mny+mxy)/2:clamp(view.y,mny,mxy)}
+function fitView(){const r=svg.getBoundingClientRect();if(!r.width)return;const[DW,DH]=dims(),s=coverS();
+  view.w=s*r.width;view.h=s*r.height;view.x=-RUL[0]*s+(DW-s*(r.width-RUL[0]))/2;view.y=-RUL[1]*s+(DH-s*(r.height-RUL[1]))/2;applyView();zoomDeps()}
+function zoomAt(f,px,py){const nw=clamp(view.w*f,mode==='city'?25:60,coverS()*(svg.getBoundingClientRect().width||1000));f=nw/view.w;view.x=px-(px-view.x)*f;view.y=py-(py-view.y)*f;view.w=nw;view.h*=f;applyView();zoomDeps()}
 function zoomCenter(f){zoomAt(f,view.x+view.w/2,view.y+view.h/2)}
 function centerOn(o){const c=center(o);if(view.w>W*.6)zoomCenter(.45);view.x=c.x-view.w/2;view.y=c.y-view.h/2;applyView();zoomDeps()}
 function toSvg(e){const r=svg.getBoundingClientRect();return{x:view.x+(e.clientX-r.left)/r.width*view.w,y:view.y+(e.clientY-r.top)/r.height*view.h}}
@@ -815,7 +822,7 @@ function genCityMap(o,seed,dens){const r=rng(seed);
     for(const lv of[.84,.89,.94,.99])topo+=chainsD(contourGrid(f,CW,CH,CCS,lv))}
   const walls=dists.filter(d=>d.perimeter).map(d=>{const P=[],k=28;for(let q=0;q<k;q++){const a=q/k*6.2832;let rr=d.rad*(.92+.1*Math.sin(a*3+1.3)+.06*(r()-.5));for(let g=0;g<20&&wAt(d.px+Math.cos(a)*(rr+12),d.py+Math.sin(a)*(rr+12));g++)rr*=.94;P.push([f1(d.px+Math.cos(a)*rr),f1(d.py+Math.sin(a)*rr)])}return P});
   const pins=[];let pid=1;
-  for(const d of dists){const inD=[];lots.forEach((L,i)=>{const lx=(L[0]+L[2]/2)*CCS,ly=(L[1]+L[3]/2)*CCS,q=Math.hypot(lx-d.px,ly-d.py)/d.rad;if(q<1&&!(meta[i]&&meta[i].name)&&(!meta[i]||meta[i].type!=='pier'))inD.push([i,L[2]*L[3],lx,ly])});
+  for(const d of dists){const inD=[];lots.forEach((L,i)=>{const lx=(L[0]+L[2]/2)*CCS,ly=(L[1]+L[3]/2)*CCS,q=Math.hypot(lx-d.px,ly-d.py)/d.rad;if(q<1&&!(meta[i]&&meta[i].name)&&(!meta[i]||meta[i].type!=='pier'))inD.push([i,Math.pow(L[2]*L[3],1.5)*(1-q),lx,ly])});
     inD.sort((a,b)=>b[1]-a[1]);
     for(const f of d.features||[]){if(!inD.length)break;let pick=0;if(f.near){const[nx,ny]=P2C(ll(f.near));let bd=1e18;inD.forEach((c,j)=>{if(c[1]<inD[0][1]*.25)return;const dd=(c[2]-nx)**2+(c[3]-ny)**2;if(dd<bd){bd=dd;pick=j}})}
       const[i]=inD.splice(pick,1)[0];meta[i]={...(meta[i]||{}),name:f.name||'',desc:f.desc||''};if(f.type||f.use)meta[i].type=USE[f.type||f.use]||f.type||f.use;if(f.wall)meta[i].wall=true}
