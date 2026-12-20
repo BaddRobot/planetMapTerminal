@@ -145,7 +145,7 @@ body.viewer .adm{display:none!important}
 .lead{fill:none;stroke:var(--ph);stroke-width:1}
 .lbox{fill:var(--bg);stroke:var(--ph);stroke-width:1}
 .wbox{stroke:var(--dim);stroke-dasharray:4 2}
-.bpl{letter-spacing:.45em;pointer-events:none}.bpl.big{fill:var(--dim);letter-spacing:.7em}
+.bpl{letter-spacing:.45em;pointer-events:none}.bpl.big{fill:var(--ph);fill-opacity:.82;letter-spacing:.7em}
 .wlbl.bldlbl{fill:var(--ph)}
 .loclbl{stroke-width:0}
 .lbl{fill:var(--ph);font-family:'Share Tech Mono',monospace;paint-order:stroke;stroke:var(--bg);stroke-linejoin:round;letter-spacing:.06em}
@@ -237,13 +237,14 @@ body.viewer .adm{display:none!important}
       <pattern id="dots" width="3" height="3" patternUnits="userSpaceOnUse"><rect class="hd" x="1" y="1" width=".7" height=".7"/></pattern>
       <pattern id="xhatch2" width="3.5" height="3.5" patternUnits="userSpaceOnUse"><path class="hl" d="M0,0L3.5,3.5M3.5,0L0,3.5"/></pattern>
       <pattern id="vhatch" width="2.5" height="2.5" patternUnits="userSpaceOnUse"><line class="hl" x1="1.25" y1="0" x2="1.25" y2="2.5"/></pattern>
+      <radialGradient id="lfade"><stop offset="0" style="stop-color:var(--bg);stop-opacity:.9"/><stop offset=".55" style="stop-color:var(--bg);stop-opacity:.78"/><stop offset="1" style="stop-color:var(--bg);stop-opacity:0"/></radialGradient>
       <pattern id="wpat" width="10" height="10" patternUnits="userSpaceOnUse"><path class="whl" d="M0,2.5H6M5,7.5H10M0,7.5H1"/></pattern>
       <pattern id="park" width="6" height="6" patternUnits="userSpaceOnUse"><path class="hl" d="M1,4.5L2,3L3,4.5M4,1.5L5,0L6,1.5"/></pattern>
     </defs>
     <g id="g-planet">
       <g id="g-grid"></g>
       <g clip-path="url(#mclip)">
-        <g id="g-terr" class="nopt"></g><g id="g-lake"></g><g id="g-river"></g><g id="g-mtn"></g><g id="g-city"></g>
+        <g id="g-terr" class="nopt"></g><g id="g-lake"></g><g id="g-river"></g><g id="g-mtn"></g><g id="g-bpl" class="nopt"></g><g id="g-city"></g>
       </g>
       <rect class="frame nopt" x="0" y="0" width="1000" height="500"/>
       <g id="g-loc"></g>
@@ -318,7 +319,7 @@ let admin=false;try{admin=localStorage.getItem('pst-admin')==='1'}catch(e){}
 const W=1000,H=500,GW=200,GH=100,CS=W/GW,NS='http://www.w3.org/2000/svg',KEY='pst-map-v1',KEYD='pst-settings-v1';
 const $=s=>document.querySelector(s);
 const svg=$('#map'),stage=$('#stage'),tip=$('#tip');
-const G={grid:$('#g-grid'),terr:$('#g-terr'),lake:$('#g-lake'),river:$('#g-river'),mtn:$('#g-mtn'),city:$('#g-city'),loc:$('#g-loc'),rule:$('#g-rule'),ov:$('#g-ov')};
+const G={grid:$('#g-grid'),terr:$('#g-terr'),lake:$('#g-lake'),river:$('#g-river'),mtn:$('#g-mtn'),city:$('#g-city'),loc:$('#g-loc'),rule:$('#g-rule'),ov:$('#g-ov'),bpl:$('#g-bpl')};
 const f1=n=>Math.round(n*10)/10, f2=n=>Math.round(n*100)/100;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clamp=(v,a,b)=>v<a?a:v>b?b:v;
@@ -352,7 +353,9 @@ const SYMS=[['diamond','◇ Diamond'],['triangle','△ Triangle'],['square','□
 /* ---------- names ---------- */
 const SY=['ka','ves','tor','mir','dan','el','os','rho','zan','ith','bar','sol','vek','ar','is','ul','tem','gor','ha','lin','dra','cor','ny','ae','mo','set','kel','vi','run','ash','qua','ber'];
 function word(r,n){let s='';for(let i=0;i<n;i++)s+=SY[r()*SY.length|0];return s}
-function genName(r){const pre=['NEW ','PORT ','FORT ','CAMP ','ST. ','MOUNT ','','','','','','','',''],suf=['','','','','',' STATION',' LANDING',' DEPOT',' REACH',' HOLD',' CROSSING',' YARDS'];
+const REALN=new Set(['BERLIN','PARIS','ROME','MILAN','DALLAS','TORONTO','KABUL','OSLO','SOFIA','LIMA','DELHI','VIENNA','ATLANTA','ODESSA','MOSCOW','DUBLIN','MADRID','LISBON','TEMPE','SALEM','DOVER','HAVANA','CAIRO','ADEN','TUNIS','MOSUL','KIEV','KYIV','RIGA','BAKU','MINSK','TOKYO','OSAKA','SEOUL','DACCA','DHAKA']);
+function genName(r){for(let t=0;t<12;t++){const n=genName0(r);if(!REALN.has(n.replace(/^(NEW |PORT |FORT |CAMP |ST\. |MOUNT )/,'').replace(/ (STATION|LANDING|DEPOT|REACH|HOLD|CROSSING|YARDS)$/,'')))return n}return genName0(r)}
+function genName0(r){const pre=['NEW ','PORT ','FORT ','CAMP ','ST. ','MOUNT ','','','','','','','',''],suf=['','','','','',' STATION',' LANDING',' DEPOT',' REACH',' HOLD',' CROSSING',' YARDS'];
   let p=pre[r()*pre.length|0],s=suf[r()*suf.length|0];if(p&&s)s='';return p+word(r,2+(r()<.3)).toUpperCase()+s}
 function genPlanetName(r){const n=['II','III','IV','V','VI','VII','IX','PRIME','B','C'];return word(r,2+(r()<.4)).toUpperCase()+' '+n[r()*n.length|0]}
 
@@ -463,7 +466,7 @@ function compileBP(bp){if(BPK===bp&&BPC)return BPC;const r=rng((+bp.seed||1)+77)
     if(ch.name)labels.push({at:ch.label?ll(ch.label):null,pts:line,text:ch.name,sub:ch.sub||'',kind:'islands'});
     for(let i=0;i<n;i++){const t=clamp((i+.5+(r()-.5)*.7)/n,0,1),[px,py,nx,ny]=lineAt(line,t*tot),off=(r()-.5)*2*(ch.spread??3),cx=px+nx*off,cy=py+ny*off,rad=s0+Math.pow(r(),ch.vary??1)*(s1-s0),k=7+(r()*4|0)+(rad>4?4:0),pts=[];
       const el=.75+r()*.8,rot=r()*3.14;for(let q=0;q<k;q++){const a=q/k*6.2832,rr=rad*(.6+.55*r()),ex=Math.cos(a)*rr*1.15*el,ey=Math.sin(a)*rr/el;pts.push([cx+ex*Math.cos(rot)-ey*Math.sin(rot),cy+ex*Math.sin(rot)+ey*Math.cos(rot)])}const wb=Math.min(2.5,.5+rad*.3);land.push({pts,e:Math.min(2,.8+rad*.15),wob:wb,sc:Math.max(5,rad*2.2),det:rad>3?1:0,bb:bbOf(pts,3+wb*2)})}}
-  const ranges=(bp.ranges||[]).map(f=>{const pts=f.pts.map(ll),w=(f.width??6);if(f.name)labels.push({at:f.label?ll(f.label):null,pts,text:f.name,sub:f.sub||'',kind:'range'});return{pts,w,hgt:f.height??.22,bb:bbOf(pts,w*3)}});
+  const ranges=(bp.ranges||[]).map(f=>{const pts=f.pts.map(ll),w=(f.width??6);if(f.name&&!f.nolabel)labels.push({at:f.label?ll(f.label):null,pts,text:f.name,sub:f.sub||'',kind:'range'});return{pts,w,hgt:f.height??.22,bb:bbOf(pts,w*3)}});
   for(const l of labels){if(!l.at){if(l.kind==='range'||l.kind==='islands'){const P=l.pts,[x,y]=lineAt(P,lineLen(P)/2);l.at=[x,y]}else{const c=center({pts:l.pts});l.at=[c.x,c.y]}}}
   BPC={land,water,ranges,labels,seed:(+bp.seed||1)%9973};BPK=bp;return BPC}
 function bpH(x,y){const C=compileBP(S.bp),s=C.seed,n=fb3(x/55,y/55,s),n3=fb3(x/21,y/21,s+5);let Ll=0,Lw=0,dIn=-1e9;
@@ -473,7 +476,7 @@ function bpH(x,y){const C=compileBP(S.bp),s=C.seed,n=fb3(x/55,y/55,s),n3=fb3(x/2
   if(Ll>0)for(const p of C.water){if(x<p.bb[0]||x>p.bb[2]||y<p.bb[1]||y>p.bb[3])continue;const v=sd(p);if(v>Lw){Lw=v;if(Lw>=1)break}}
   const L=Ll*(1-Lw);let R=0;
   if(L>0)for(const g of C.ranges){if(x<g.bb[0]||x>g.bb[2]||y<g.bb[1]||y>g.bb[3])continue;const d=lineDist(x,y,g.pts);R+=g.hgt*Math.exp(-((d/g.w)**2))*(.75+.5*(n3-.5))}
-  const rel=S.bp.relief??1,rise=.07*clamp(dIn/40,0,1);return clamp(.3+.4*L+.16*(n-.5)*(1-.65*L*Math.min(1,rel))+L*(.03*n3*rel+R+rise),0,1)}
+  const rel=S.bp.relief??1,rise=.09*clamp(dIn/110,0,1);return clamp(.3+.4*L+.16*(n-.5)*(1-.65*L*Math.min(1,rel))+L*(.03*n3*rel+R+rise),0,1)}
 function meander(P,amp,seed){const pts=resample(P,3),n=pts.length;if(n<3)return P.map(p=>[f1(p[0]),f1(p[1])]);
   return pts.map((p,i)=>{if(i===0||i===n-1)return[f1(p[0]),f1(p[1])];const a=pts[i-1],b=pts[i+1],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,o=(vnoise(i/7,0,1e6,seed)-.5)*2*amp*Math.min(1,i/4,(n-1-i)/4);
     return[f1(p[0]-dy/L*o),f1(p[1]+dx/L*o)]}).filter((p,i)=>i%2===0||i===n-1)}
@@ -503,6 +506,7 @@ function buildBP(bp){if(!bp||typeof bp!=='object')throw new Error('Blueprint is 
   fullRender();fitView();save()}
 function bpLabels(k){if(!S.bp||!disp.labels)return'';const C=compileBP(S.bp);let s='';
   for(const l of C.labels){if(!l.text||l.kind==='water'||(l.kind==='range'&&k>.45))continue;const big=l.kind==='land',fs=(big?15:l.kind==='water'?10:9)*k,[x,y]=l.at;
+    if(big){const tw=Math.max(l.text.length*fs*1.3,(l.sub||'').length*fs*.62*1.05),rx=tw*.62+fs*1.2,ry=fs*(l.sub?2.3:1.6);s+=`<ellipse fill="url(#lfade)" cx="${f2(x-fs*.35)}" cy="${f2(y+(l.sub?fs*.25:-fs*.35))}" rx="${f2(rx)}" ry="${f2(ry)}"/>`}
     s+=`<text class="wlbl bpl${big?' big':''}" x="${f2(x)}" y="${f2(y)}" font-size="${f2(fs)}" stroke-width="${f2(fs*.4)}" text-anchor="middle">${esc(l.text.toUpperCase())}</text>`;
     if(l.sub)s+=`<text class="wlbl bpl" x="${f2(x)}" y="${f2(y+fs*1.15)}" font-size="${f2(fs*.62)}" stroke-width="${f2(fs*.3)}" text-anchor="middle">${esc(l.sub.toUpperCase())}</text>`}
   return s}
@@ -606,7 +610,7 @@ function renderObjs(){const k=pxK();let L='',R='',M='',C='',P='';const mt=[];
       if(o.name&&disp.labels){const c=center(o);let by=-1e9;for(const p of o.pts)by=Math.max(by,p[1]);C+=lbl(c.x,by+11*k,o.name,10*k,'lbl nopt','middle')}}
     else if(o.t==='loc')P+=locSVG(o,k,`data-id="${o.id}"`)}
   mt.sort((a,b)=>a.y-b.y);for(const o of mt)M+=`<g data-id="${o.id}">${mtnSVG(o.x,o.y,o.s)}</g>`;
-  G.lake.innerHTML=L+bpLabels(k);G.river.innerHTML=R;G.mtn.innerHTML=M;G.city.innerHTML=C;G.loc.innerHTML=P;
+  G.lake.innerHTML=L;G.bpl.innerHTML=bpLabels(k);G.river.innerHTML=R;G.mtn.innerHTML=M;G.city.innerHTML=C;G.loc.innerHTML=P;
   sizeBoxes(G.loc);
   renderOverlay();if(mode==='planet')$('#f-obj').textContent=S.objs.length}
 function locSVG(o,k,attr){const m=5.5*k;let P=`<g ${attr}${o.blink?' class="blink"':''}>`;
