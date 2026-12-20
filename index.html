@@ -50,7 +50,7 @@ label.ck{display:flex;align-items:center;gap:6px;color:var(--ph);cursor:pointer;
 .rng{display:flex;align-items:center;gap:6px}
 .rng span{min-width:34px;text-align:right;font-size:11px}
 input[type=range]{flex:1;min-width:0;accent-color:var(--ph);height:14px}
-input[type=text],input[type=number],textarea,select{width:100%;font:inherit;font-size:12px;color:var(--ph);background:var(--panel);border:1px solid var(--dim);padding:4px 6px;text-shadow:inherit;border-radius:0}
+input[type=text],input[type=number],input[type=password],input:not([type]),textarea,select{width:100%;font:inherit;font-size:12px;color:var(--ph);background:var(--panel);border:1px solid var(--dim);padding:4px 6px;text-shadow:inherit;border-radius:0}
 select option{background:var(--bg)}
 textarea{resize:vertical}
 input:focus,textarea:focus,select:focus{outline:1px solid var(--ph)}
@@ -163,7 +163,7 @@ body.viewer .adm{display:none!important}
 <header>
   <div class="brand"><b></b>PLANETARY SURVEY TERMINAL</div>
   <input id="pname" type="text" spellcheck="false" title="Planet designation (click to rename)">
-  <div class="hbtns"><button id="b-pl" class="pbtn" title="Show / hide left panel ( [ )">[</button><button id="b-refresh" title="Reload the latest map.json from the server">⟳ Refresh</button><button id="b-admin" title="Admin login">🔒 Log in</button><button class="adm" id="b-undo" title="Undo (Ctrl+Z)">↶ Undo</button><button class="adm" id="b-redo" title="Redo (Ctrl+Shift+Z)">↷ Redo</button><button class="adm" id="b-data">Save / Load</button><button id="b-pr" class="pbtn" title="Show / hide right panel ( ] )">]</button></div>
+  <div class="hbtns"><button id="b-pl" class="pbtn" title="Show / hide left panel ( [ )">[</button><button id="b-refresh" title="Reload the latest map.json from the server">⟳ Refresh</button><button id="b-admin" title="Admin login">🔒 Log in</button><button class="adm" id="b-undo" title="Undo (Ctrl+Z)">↶ Undo</button><button class="adm" id="b-redo" title="Redo (Ctrl+Shift+Z)">↷ Redo</button><button class="adm" id="b-push" title="Push the map to GitHub (Ctrl+S)">▲ Push</button><button class="adm" id="b-data">Save / Load</button><button id="b-pr" class="pbtn" title="Show / hide right panel ( ] )">]</button></div>
 </header>
 
 <aside id="left">
@@ -275,7 +275,7 @@ body.viewer .adm{display:none!important}
 
 <div id="tip"></div>
 <div id="toast"></div>
-<div id="amodal"><div class="box" style="width:min(440px,92vw)">
+<div id="amodal"><div class="box" style="width:min(460px,92vw);max-height:90vh;overflow:auto">
   <div id="a-login">
     <div class="sec"><h3>ADMIN LOGIN</h3></div>
     <div class="muted">Enter the admin password to unlock the editing tools.</div>
@@ -283,17 +283,27 @@ body.viewer .adm{display:none!important}
     <div class="row"><button id="a-go">Log in</button><button class="a-close">Cancel</button></div>
   </div>
   <div id="a-panel">
+    <div class="sec"><h3>PUSH TO GITHUB</h3>
+      <div class="kv">LAST PUSH<span id="g-last">never</span></div>
+      <div class="muted" style="margin:6px 0">Saves the whole map, including every city street map, straight to map.json in your repo. Players pick it up within a minute or two of GitHub redeploying.</div>
+      <div class="row" style="gap:4px"><input id="g-owner" placeholder="Owner (GitHub user)" autocomplete="off"><input id="g-repo" placeholder="Repository" autocomplete="off"></div>
+      <div class="row" style="gap:4px;margin-top:4px"><input id="g-branch" placeholder="Branch (blank = default)" autocomplete="off"><input id="g-path" placeholder="File path in repo" autocomplete="off"></div>
+      <input type="password" id="g-token" placeholder="Access token (github_pat_…)" autocomplete="off" style="margin-top:4px">
+      <div class="muted" style="margin-top:4px">Token: GitHub › Settings › Developer settings › Fine-grained tokens. Give it access to this repository only, with <b style="font-weight:normal;color:var(--ph)">Contents: Read and write</b>. It is kept in this browser only and is never written to map.json.</div>
+      <div class="row"><button id="g-save">Save settings</button><button id="g-test">Test</button></div>
+      <div class="row"><button id="g-push">▲ Push map to GitHub</button></div>
+    </div>
     <div class="sec"><h3>PUBLISH</h3>
       <div class="kv">PLAYERS SEE<span id="a-pubat"></span></div>
       <div class="muted" style="margin:6px 0">You edit a private working copy. Players only see changes after you publish.</div>
-      <div class="muted" style="margin:6px 0"><b style="font-weight:normal;color:var(--ph)">GitHub Pages:</b> download <b style="font-weight:normal;color:var(--ph)">map.json</b>, put it next to index.html in your repo and push. Open player pages check for a new map.json every minute (GitHub can take a few minutes to deploy).</div>
+      <div class="muted" style="margin:6px 0"><b style="font-weight:normal;color:var(--ph)">Manual:</b> download <b style="font-weight:normal;color:var(--ph)">map.json</b>, put it next to index.html in your repo and push. Open player pages check for a new map.json every minute (GitHub can take a few minutes to deploy).</div>
       <div class="row"><button id="a-dl">▼ Download map.json</button><button id="a-copy">Copy map.json</button></div>
       <div class="row" id="a-pubrow"><button id="a-publish">▲ Publish inside Claude</button></div>
       <div class="row" id="a-loadrow"><button id="a-loadpub">Load published map into working copy</button></div>
     </div>
     <div class="sec"><h3>CHANGE PASSWORD</h3>
       <input type="password" id="a-new" placeholder="New password" autocomplete="new-password">
-      <input type="password" id="a-new2" placeholder="Repeat new password" autocomplete="new-password" style="margin-top:4px">
+      <input type="password" id="a-new2" placeholder="Repeat new password" autocomplete="new-password">
       <div class="row"><button id="a-setpw">Change password</button></div>
       <div class="muted" style="margin-top:4px">Takes effect here right away and on players' copies at your next publish.</div>
     </div>
@@ -1143,7 +1153,7 @@ function applyRole(first){document.body.classList.toggle('viewer',!admin);$('#pn
 const am=$('#amodal'),ast=$('#astat');
 function openAdmin(){ast.textContent='';am.classList.toggle('admin',admin);
   $('#a-pubat').textContent=PUB&&PUB.map?(SRV?'map.json':'embedded copy')+(PUB.at?' · '+new Date(PUB.at).toLocaleString():''):'Not published yet';
-  $('#a-pubrow').style.display=window.claude&&window.claude.use?'':'none';$('#a-loadrow').style.display=PUB&&PUB.map?'':'none';am.classList.add('show');
+  $('#a-pubrow').style.display=window.claude&&window.claude.use?'':'none';$('#a-loadrow').style.display=PUB&&PUB.map?'':'none';am.classList.add('show');if(admin)ghFill();
   if(!admin)setTimeout(()=>{const i=$('#a-pw');i.value='';i.focus()},0)}
 const closeAdmin=()=>am.classList.remove('show');
 $('#b-admin').onclick=openAdmin;document.querySelectorAll('.a-close').forEach(b=>b.onclick=closeAdmin);
@@ -1177,6 +1187,58 @@ $('#a-publish').onclick=async()=>{const btn=$('#a-publish');btn.disabled=true;as
     const html=src.replace(/(<script id="pst-pub" type="application\/json">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+payload+b);
     ast.textContent='Publishing… the page will reload when it is live.';await art.publish(html)}
   catch(e){const c=String(e&&(e.code||e.message)||e);ast.textContent=/not_writer|not_granted/.test(c)?'Only the page owner (or an editor) can publish.':/conflict/.test(c)?'Someone else published at the same moment. The page will reload; publish again if needed.':'Publish failed: '+c;btn.disabled=false}};
+
+/* ---------- GitHub push ---------- */
+const GHK='pst-gh';
+function ghGuess(){const h=location.hostname,m=h.match(/^([^.]+)\.github\.io$/i);if(!m)return{};const owner=m[1];
+  const segs=location.pathname.split('/').filter(Boolean);if(segs.length&&/\.html?$/i.test(segs[segs.length-1]))segs.pop();
+  const root=owner.toLowerCase()+'.github.io';let repo,dir;
+  if(segs.length){repo=segs[0];dir=segs.slice(1)}else{repo=root;dir=[]}
+  return{owner,repo,path:dir.concat('map.json').join('/')}}
+function ghGet(){let c={};try{c=JSON.parse(localStorage.getItem(GHK)||'{}')||{}}catch(e){}const g=ghGuess();
+  return{owner:c.owner||g.owner||'',repo:c.repo||g.repo||'',branch:c.branch||'',path:c.path||g.path||'map.json',token:c.token||'',last:c.last||0}}
+function ghPut(c){try{localStorage.setItem(GHK,JSON.stringify(c))}catch(e){}}
+function ghFill(){const c=ghGet();$('#g-owner').value=c.owner;$('#g-repo').value=c.repo;$('#g-branch').value=c.branch;$('#g-path').value=c.path;$('#g-token').value=c.token;
+  $('#g-last').textContent=c.last?new Date(c.last).toLocaleString():'never'}
+function ghRead(){const o=ghGet(),v=id=>$(id).value.trim();
+  const c={owner:v('#g-owner'),repo:v('#g-repo'),branch:v('#g-branch'),path:v('#g-path').replace(/^\/+/,'')||'map.json',token:v('#g-token'),last:o.last};ghPut(c);return c}
+const ghURL=c=>'https://api.github.com/repos/'+encodeURIComponent(c.owner)+'/'+encodeURIComponent(c.repo);
+async function ghFetch(c,url,opt){const r=await fetch(url,Object.assign({cache:'no-store'},opt,{headers:Object.assign({'Accept':'application/vnd.github+json','Authorization':'Bearer '+c.token,'X-GitHub-Api-Version':'2022-11-28'},opt&&opt.headers||{})}));
+  let j=null;try{j=await r.json()}catch(e){}return{r,j}}
+function ghErr(r,j,what){const m=j&&j.message||'';
+  if(r.status===401)return'GitHub rejected the token (expired or mistyped).';
+  if(r.status===403)return'The token is not allowed to '+what+'. Give it Contents: Read and write on this repository.'+(m?' ('+m+')':'');
+  if(r.status===404)return'Repository or branch not found, or the token has no access to it. Check owner, repository and branch.';
+  return'GitHub error '+r.status+(m?': '+m:'')}
+function ghCheck(c){if(!c.owner||!c.repo)return'Enter the repository owner and name.';if(!c.token)return'Paste a GitHub access token first.';return''}
+function b64utf8(str){const b=new TextEncoder().encode(str);let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(s)}
+async function ghTest(){const c=ghRead(),bad=ghCheck(c);if(bad){ast.textContent=bad;return}ast.textContent='Checking…';
+  try{const{r,j}=await ghFetch(c,ghURL(c));if(!r.ok){ast.textContent=ghErr(r,j,'read this repository');return}
+    const can=j.permissions?j.permissions.push:null;ast.textContent='Connected to '+j.full_name+(c.branch?' ('+c.branch+')':' (default branch: '+j.default_branch+')')+(can===false?' · but the token cannot write to it.':' · ready to push.')}
+  catch(e){ast.textContent='Could not reach GitHub. Check your connection'+(window.claude?' (pushing does not work from inside Claude; use your GitHub Pages copy).':'.')}}
+let ghBusy=false;
+async function ghPush(){if(!admin||ghBusy)return;const inModal=am.classList.contains('show');const c=inModal?ghRead():ghGet(),bad=ghCheck(c);
+  const say=t=>{if(inModal)ast.textContent=t;toast(t,6000)};
+  if(bad){if(!inModal){openAdmin()}ast.textContent=bad;return}
+  ghBusy=true;const btns=[$('#g-push'),$('#b-push')];btns.forEach(b=>b.disabled=true);say('Pushing map to GitHub…');
+  try{saveNow();const txt=makePayload(),content=b64utf8(txt);
+    const url=ghURL(c)+'/contents/'+c.path.split('/').map(encodeURIComponent).join('/');
+    for(let attempt=0;attempt<2;attempt++){
+      const g=await ghFetch(c,url+(c.branch?'?ref='+encodeURIComponent(c.branch):''));
+      if(!g.r.ok&&g.r.status!==404){say(ghErr(g.r,g.j,'read this repository'));return}
+      const sha=g.r.ok&&g.j&&g.j.sha||undefined;
+      const body={message:'Update map'+(S.name?' · '+S.name:'')+' ('+new Date().toLocaleString()+')',content};if(sha)body.sha=sha;if(c.branch)body.branch=c.branch;
+      const p=await ghFetch(c,url,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+      if(p.r.ok){c.last=Date.now();ghPut(c);srvText=txt;PUB=JSON.parse(txt);SRV=true;$('#g-last').textContent=new Date(c.last).toLocaleString();
+        $('#a-pubat').textContent='map.json · '+new Date(PUB.at).toLocaleString();say('▲ Map pushed to GitHub · players will see it once Pages redeploys (about a minute)');return}
+      if((p.r.status===409||p.r.status===422)&&attempt===0)continue;
+      say(ghErr(p.r,p.j,'write to this repository'));return}
+    say('GitHub kept reporting a conflict. Try again in a moment.')}
+  catch(e){say('Could not reach GitHub. Check your connection'+(window.claude?' (pushing does not work from inside Claude; use your GitHub Pages copy).':'.'))}
+  finally{ghBusy=false;btns.forEach(b=>b.disabled=false)}}
+$('#g-save').onclick=()=>{ghRead();ast.textContent='GitHub settings saved in this browser.'};
+$('#g-test').onclick=ghTest;$('#g-push').onclick=ghPush;$('#b-push').onclick=ghPush;
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey&&(e.key==='s'||e.key==='S')){e.preventDefault();if(admin)ghPush()}});
 
 /* ---------- boot ---------- */
 try{document.fonts&&document.fonts.ready.then(()=>{renderObjs();if(mode==='city')renderCityZoom()})}catch(e){}
