@@ -1,0 +1,1213 @@
+{
+ "blueprint": {
+  "name": "Cressidium",
+  "seed": 5150,
+  "mpu": 138,
+  "auto": {
+   "peaks": 14,
+   "rivers": 8,
+   "lakes": 2,
+   "cities": 8
+  },
+  "land": [
+   {
+    "name": "Leandra",
+    "sub": "Leandric States Alliance",
+    "label": [
+     -45.8,
+     18.3
+    ],
+    "pts": [
+     [
+      -19.7,
+      48.75
+     ],
+     [
+      -25.5,
+      50.92
+     ],
+     [
+      -34.2,
+      48.75
+     ],
+     [
+      -47.25,
+      45.12
+     ],
+     [
+      -63.2,
+      47.3
+     ],
+     [
+      -77.7,
+      40.05
+     ],
+     [
+      -89.3,
+      28.45
+     ],
+     [
+      -95.1,
+      13.95
+     ],
+     [
+      -90.75,
+      -0.55
+     ],
+     [
+      -89.3,
+      -16.5
+     ],
+     [
+      -83.5,
+      -31.0
+     ],
+     [
+      -73.35,
+      -44.05
+     ],
+     [
+      -63.2,
+      -54.2
+     ],
+     [
+      -51.6,
+      -57.1
+     ],
+     [
+      -42.9,
+      -51.3
+     ],
+     [
+      -34.2,
+      -39.7
+     ],
+     [
+      -26.95,
+      -25.2
+     ],
+     [
+      -21.15,
+      -10.7
+     ],
+     [
+      -16.8,
+      2.35
+     ],
+     [
+      -14.62,
+      12.5
+     ],
+     [
+      -16.8,
+      21.2
+     ],
+     [
+      -17.38,
+      28.45
+     ],
+     [
+      -16.07,
+      32.8
+     ]
+    ]
+   },
+   {
+    "pts": [
+     [
+      -21.15,
+      47.3
+     ],
+     [
+      -16.8,
+      50.2
+     ],
+     [
+      -11.0,
+      51.07
+     ],
+     [
+      -3.75,
+      49.62
+     ],
+     [
+      2.05,
+      49.18
+     ],
+     [
+      7.85,
+      47.88
+     ],
+     [
+      11.91,
+      45.85
+     ],
+     [
+      14.23,
+      43.24
+     ],
+     [
+      13.36,
+      40.05
+     ],
+     [
+      10.02,
+      37.44
+     ],
+     [
+      4.95,
+      36.42
+     ],
+     [
+      -0.85,
+      36.28
+     ],
+     [
+      -6.65,
+      36.13
+     ],
+     [
+      -11.73,
+      35.7
+     ],
+     [
+      -15.35,
+      33.67
+     ],
+     [
+      -18.25,
+      29.9
+     ],
+     [
+      -21.15,
+      35.7
+     ]
+    ],
+    "edge": 2.17,
+    "wobble": 1.45,
+    "scale": 11.6
+   },
+   {
+    "name": "Andalusia",
+    "sub": "Vestan Sovereignty",
+    "label": [
+     87.9,
+     44.55
+    ],
+    "pts": [
+     [
+      35.7,
+      53.25
+     ],
+     [
+      32.8,
+      64.85
+     ],
+     [
+      40.05,
+      73.55
+     ],
+     [
+      53.1,
+      77.9
+     ],
+     [
+      71.95,
+      80.8
+     ],
+     [
+      93.7,
+      76.45
+     ],
+     [
+      114.0,
+      70.65
+     ],
+     [
+      129.95,
+      60.5
+     ],
+     [
+      137.2,
+      44.55
+     ],
+     [
+      131.4,
+      30.05
+     ],
+     [
+      119.8,
+      18.45
+     ],
+     [
+      102.4,
+      11.2
+     ],
+     [
+      85.0,
+      15.55
+     ],
+     [
+      67.6,
+      12.65
+     ],
+     [
+      56.0,
+      21.35
+     ],
+     [
+      47.3,
+      32.95
+     ],
+     [
+      40.05,
+      41.65
+     ]
+    ]
+   },
+   {
+    "name": "Okasnia",
+    "sub": "Republic of Okasnia",
+    "label": [
+     -12,
+     -70
+    ],
+    "pts": [
+     [
+      -20.86,
+      -57.29
+     ],
+     [
+      -12.86,
+      -54.29
+     ],
+     [
+      -4.86,
+      -56.29
+     ],
+     [
+      -0.86,
+      -61.29
+     ],
+     [
+      -6.86,
+      -65.29
+     ],
+     [
+      -15.86,
+      -64.29
+     ],
+     [
+      -21.86,
+      -61.29
+     ]
+    ]
+   },
+   {
+    "pts": [
+     [
+      -45.86,
+      -59.57
+     ],
+     [
+      -39.86,
+      -57.57
+     ],
+     [
+      -31.86,
+      -60.57
+     ],
+     [
+      -27.86,
+      -66.57
+     ],
+     [
+      -32.86,
+      -70.57
+     ],
+     [
+      -40.86,
+      -68.57
+     ],
+     [
+      -46.86,
+      -64.57
+     ]
+    ]
+   },
+   {
+    "pts": [
+     [
+      5.0,
+      -50.67
+     ],
+     [
+      12.0,
+      -45.67
+     ],
+     [
+      19.0,
+      -43.67
+     ],
+     [
+      22.0,
+      -48.67
+     ],
+     [
+      17.0,
+      -54.67
+     ],
+     [
+      9.0,
+      -56.67
+     ]
+    ]
+   },
+   {
+    "pts": [
+     [
+      30.67,
+      -38.33
+     ],
+     [
+      36.67,
+      -32.33
+     ],
+     [
+      41.67,
+      -28.33
+     ],
+     [
+      44.67,
+      -33.33
+     ],
+     [
+      40.67,
+      -40.33
+     ],
+     [
+      33.67,
+      -43.33
+     ]
+    ]
+   },
+   {
+    "pts": [
+     [
+      51.8,
+      -23.6
+     ],
+     [
+      56.8,
+      -16.6
+     ],
+     [
+      60.8,
+      -13.6
+     ],
+     [
+      62.8,
+      -19.6
+     ],
+     [
+      57.8,
+      -26.6
+     ]
+    ]
+   },
+   {
+    "pts": [
+     [
+      132,
+      -20
+     ],
+     [
+      142,
+      -8
+     ],
+     [
+      156,
+      -2
+     ],
+     [
+      172,
+      -6
+     ],
+     [
+      182,
+      -16
+     ],
+     [
+      178,
+      -30
+     ],
+     [
+      164,
+      -38
+     ],
+     [
+      148,
+      -36
+     ],
+     [
+      136,
+      -30
+     ]
+    ]
+   },
+   {
+    "pts": [
+     [
+      104,
+      -50
+     ],
+     [
+      116,
+      -46
+     ],
+     [
+      132,
+      -50
+     ],
+     [
+      146,
+      -58
+     ],
+     [
+      136,
+      -66
+     ],
+     [
+      116,
+      -66
+     ],
+     [
+      106,
+      -60
+     ]
+    ]
+   },
+   {
+    "pts": [
+     [
+      -150,
+      30
+     ],
+     [
+      -136,
+      36
+     ],
+     [
+      -122,
+      32
+     ],
+     [
+      -118,
+      22
+     ],
+     [
+      -130,
+      16
+     ],
+     [
+      -146,
+      20
+     ]
+    ]
+   }
+  ],
+  "water": [
+   {
+    "name": "Crystal Cove",
+    "pts": [
+     [
+      -0.78,
+      38.82
+     ],
+     [
+      -0.79,
+      38.83
+     ],
+     [
+      -0.49,
+      38.67
+     ],
+     [
+      -0.14,
+      38.56
+     ],
+     [
+      0.22,
+      38.48
+     ],
+     [
+      0.6,
+      38.45
+     ],
+     [
+      0.98,
+      38.48
+     ],
+     [
+      1.34,
+      38.56
+     ],
+     [
+      1.69,
+      38.67
+     ],
+     [
+      1.99,
+      38.83
+     ],
+     [
+      2.27,
+      39.02
+     ],
+     [
+      2.48,
+      39.25
+     ],
+     [
+      2.64,
+      39.5
+     ],
+     [
+      2.75,
+      39.77
+     ],
+     [
+      2.77,
+      40.05
+     ],
+     [
+      2.75,
+      40.33
+     ],
+     [
+      2.64,
+      40.6
+     ],
+     [
+      2.48,
+      40.85
+     ],
+     [
+      2.27,
+      41.08
+     ],
+     [
+      1.99,
+      41.27
+     ],
+     [
+      1.69,
+      41.43
+     ],
+     [
+      1.34,
+      41.54
+     ],
+     [
+      0.98,
+      41.62
+     ],
+     [
+      0.6,
+      41.65
+     ],
+     [
+      0.22,
+      41.62
+     ],
+     [
+      -0.14,
+      41.54
+     ],
+     [
+      -0.49,
+      41.43
+     ],
+     [
+      -0.79,
+      41.27
+     ],
+     [
+      -1.07,
+      41.08
+     ],
+     [
+      -1.29,
+      40.85
+     ],
+     [
+      -1.44,
+      40.6
+     ],
+     [
+      -1.55,
+      40.33
+     ],
+     [
+      -1.58,
+      40.05
+     ],
+     [
+      -1.55,
+      39.77
+     ],
+     [
+      -1.43,
+      39.32
+     ],
+     [
+      -2.59,
+      37.59
+     ],
+     [
+      -3.9,
+      35.27
+     ],
+     [
+      -2.59,
+      34.98
+     ],
+     [
+      -1.72,
+      37.15
+     ]
+    ],
+    "edge": 1.3,
+    "wobble": 0.72,
+    "scale": 8.7
+   }
+  ],
+  "islands": [
+   {
+    "line": [
+     [
+      17,
+      45
+     ],
+     [
+      22,
+      51
+     ],
+     [
+      27,
+      56.5
+     ],
+     [
+      31.5,
+      61.5
+     ]
+    ],
+    "count": 11,
+    "size": [
+     2.5,
+     5
+    ],
+    "spread": 3
+   },
+   {
+    "line": [
+     [
+      -150,
+      -10
+     ],
+     [
+      -135,
+      -2
+     ],
+     [
+      -120,
+      4
+     ],
+     [
+      -110,
+      8
+     ]
+    ],
+    "count": 10,
+    "size": [
+     2,
+     5
+    ],
+    "spread": 5
+   },
+   {
+    "line": [
+     [
+      -172,
+      44
+     ],
+     [
+      -160,
+      50
+     ],
+     [
+      -146,
+      52
+     ]
+    ],
+    "count": 8,
+    "size": [
+     2,
+     5
+    ],
+    "spread": 4
+   },
+   {
+    "line": [
+     [
+      150,
+      44
+     ],
+     [
+      160,
+      52
+     ],
+     [
+      172,
+      58
+     ]
+    ],
+    "count": 8,
+    "size": [
+     2,
+     5
+    ],
+    "spread": 4
+   },
+   {
+    "line": [
+     [
+      -140,
+      -40
+     ],
+     [
+      -126,
+      -47
+     ],
+     [
+      -112,
+      -54
+     ]
+    ],
+    "count": 8,
+    "size": [
+     2,
+     5
+    ],
+    "spread": 4
+   }
+  ],
+  "ranges": [
+   {
+    "name": "Aegis Range",
+    "label": [
+     9.01,
+     46.72
+    ],
+    "pts": [
+     [
+      -1.14,
+      46.14
+     ],
+     [
+      1.76,
+      44.98
+     ],
+     [
+      4.52,
+      43.67
+     ],
+     [
+      6.55,
+      41.79
+     ],
+     [
+      8.14,
+      39.61
+     ],
+     [
+      9.88,
+      38.02
+     ]
+    ],
+    "width": 4.93,
+    "height": 0.3,
+    "peak": 3.5,
+    "spacing": 5.65,
+    "rows": 2
+   },
+   {
+    "name": "Amorphitea",
+    "label": [
+     -10.42,
+     41.5
+    ],
+    "pts": [
+     [
+      -6.5,
+      47.59
+     ],
+     [
+      -7.23,
+      44.69
+     ],
+     [
+      -7.66,
+      41.79
+     ],
+     [
+      -7.52,
+      39.03
+     ],
+     [
+      -7.09,
+      37.0
+     ]
+    ],
+    "width": 5.8,
+    "height": 0.3,
+    "peak": 3.5,
+    "spacing": 5.65,
+    "rows": 2
+   },
+   {
+    "pts": [
+     [
+      -77.7,
+      27.0
+     ],
+     [
+      -71.9,
+      6.7
+     ],
+     [
+      -69.0,
+      -13.6
+     ],
+     [
+      -63.2,
+      -33.9
+     ]
+    ],
+    "width": 14.5,
+    "height": 0.22,
+    "peak": 6,
+    "spacing": 9.5,
+    "rows": 1
+   },
+   {
+    "pts": [
+     [
+      76.3,
+      67.75
+     ],
+     [
+      93.7,
+      56.15
+     ],
+     [
+      108.2,
+      38.75
+     ],
+     [
+      116.9,
+      24.25
+     ]
+    ],
+    "width": 13.05,
+    "height": 0.24,
+    "peak": 6,
+    "spacing": 9.5,
+    "rows": 1
+   },
+   {
+    "pts": [
+     [
+      144,
+      -12
+     ],
+     [
+      162,
+      -14
+     ],
+     [
+      174,
+      -22
+     ]
+    ],
+    "width": 8,
+    "height": 0.2,
+    "peak": 5,
+    "spacing": 8,
+    "rows": 1
+   }
+  ],
+  "rivers": [
+   {
+    "pts": [
+     [
+      90.8,
+      54.7
+     ],
+     [
+      79.2,
+      60.5
+     ],
+     [
+      67.6,
+      59.05
+     ],
+     [
+      57.45,
+      62.67
+     ],
+     [
+      50.2,
+      61.95
+     ]
+    ],
+    "w": 2.3
+   },
+   {
+    "pts": [
+     [
+      60.35,
+      31.5
+     ],
+     [
+      58.17,
+      43.1
+     ],
+     [
+      54.55,
+      53.25
+     ],
+     [
+      51.07,
+      58.47
+     ],
+     [
+      50.2,
+      61.95
+     ]
+    ],
+    "w": 2.3
+   },
+   {
+    "pts": [
+     [
+      50.2,
+      61.95
+     ],
+     [
+      45.85,
+      65.28
+     ],
+     [
+      41.5,
+      68.62
+     ],
+     [
+      36.43,
+      70.36
+     ],
+     [
+      32.08,
+      71.52
+     ]
+    ],
+    "w": 2.8
+   }
+  ],
+  "cities": [
+   {
+    "name": "Nov Elysia",
+    "seed": 4121,
+    "reach": 5.8,
+    "desc": "Major LSA port at the northeast tip of Leandra. A diverse hub of trade and industry, and a favoured venue for diplomatic summits and treaties. Built around Crystal Cove between the Aegis Range to the northeast and the coastal Amorphitea range to the west.",
+    "pts": [
+     [
+      -6.22,
+      37.15
+     ],
+     [
+      -3.75,
+      36.57
+     ],
+     [
+      0.6,
+      36.57
+     ],
+     [
+      3.79,
+      37.0
+     ],
+     [
+      4.66,
+      38.89
+     ],
+     [
+      4.08,
+      41.35
+     ],
+     [
+      2.48,
+      42.95
+     ],
+     [
+      0.02,
+      43.67
+     ],
+     [
+      -3.17,
+      43.24
+     ],
+     [
+      -5.93,
+      41.94
+     ]
+    ],
+    "districts": [
+     {
+      "name": "Olympia",
+      "use": "civic",
+      "at": [
+       1.18,
+       42.23
+      ],
+      "r": 650,
+      "density": 1,
+      "desc": "Civic center of Nov Elysia, north of Crystal Cove: government buildings, grand halls, and monuments to the LSA's democracy.",
+      "features": [
+       {
+        "name": "Grand Assembly Hall",
+        "type": "civic",
+        "desc": "Grand hall of the city's civic government."
+       },
+       {
+        "name": "Summit Hall",
+        "type": "civic",
+        "desc": "Venue for diplomatic summits and treaty signings."
+       },
+       {
+        "name": "Monument to the Alliance",
+        "type": "landmark",
+        "desc": "Monument to the Leandric States Alliance's democracy."
+       }
+      ]
+     },
+     {
+      "name": "Commercial Towers",
+      "use": "mixed",
+      "at": [
+       -1.21,
+       42.01
+      ],
+      "r": 360,
+      "density": 1,
+      "sym": "square",
+      "desc": "Skyscrapers of offices and commercial space separating Crystal Cove from Viomikana's industrial sites."
+     },
+     {
+      "name": "Viomikana",
+      "use": "industrial",
+      "at": [
+       -3.17,
+       41.06
+      ],
+      "r": 620,
+      "density": 0.95,
+      "desc": "The city's beating heart of industry, at the west end of Crystal Cove in the foothills of the coastal Amorphitea range.",
+      "features": [
+       {
+        "name": "Old Quartz Works",
+        "type": "industrial",
+        "desc": "Remnant of the quartz boom that gave Crystal Cove its name."
+       }
+      ]
+     },
+     {
+      "name": "Heiron",
+      "use": "historic",
+      "at": [
+       -1.94,
+       38.53
+      ],
+      "r": 470,
+      "density": 0.9,
+      "desc": "Historic homes and temple sites on the west side of the harbor, separating the city from Fort Archon.",
+      "features": [
+       {
+        "name": "Temple of Heiron",
+        "type": "landmark",
+        "desc": "Historic temple site."
+       },
+       {
+        "name": "Old Temple",
+        "type": "landmark",
+        "desc": "Historic temple site."
+       }
+      ]
+     },
+     {
+      "name": "Fort Archon",
+      "use": "military",
+      "at": [
+       -4.4,
+       37.8
+      ],
+      "r": 600,
+      "density": 0.6,
+      "sym": "cross",
+      "perimeter": true,
+      "desc": "Large LSA military base and training facility beyond Heiron, at the foot of the Amorphitea range.",
+      "features": [
+       {
+        "name": "Fort Archon Command",
+        "type": "military",
+        "wall": true,
+        "desc": "Headquarters of Fort Archon."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Cordova",
+    "seed": 6007,
+    "core": 7.25,
+    "reach": 7.25,
+    "at": [
+     50.2,
+     61.95
+    ],
+    "desc": "Capital of Andalusia and seat of the Vestan Sovereignty's government and royal family. A sprawling metropolis at the confluence of two large rivers near the northwest coast.",
+    "districts": [
+     {
+      "name": "Royal Quarter",
+      "use": "civic",
+      "at": [
+       51.07,
+       62.82
+      ],
+      "r": 550,
+      "density": 1,
+      "desc": "Seat of the Vestan Sovereignty's government and royal family.",
+      "features": [
+       {
+        "name": "Royal Palace",
+        "type": "landmark",
+        "desc": "Seat of the Vestan royal family."
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

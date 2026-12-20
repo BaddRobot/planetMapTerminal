@@ -472,7 +472,7 @@ function bpH(x,y){const C=compileBP(S.bp),s=C.seed,n=fb3(x/55,y/55,s),n3=fb3(x/2
   if(Ll>0)for(const p of C.water){if(x<p.bb[0]||x>p.bb[2]||y<p.bb[1]||y>p.bb[3])continue;const v=sd(p);if(v>Lw){Lw=v;if(Lw>=1)break}}
   const L=Ll*(1-Lw);let R=0;
   if(L>0)for(const g of C.ranges){if(x<g.bb[0]||x>g.bb[2]||y<g.bb[1]||y>g.bb[3])continue;const d=lineDist(x,y,g.pts);R+=g.hgt*Math.exp(-((d/g.w)**2))*(.75+.5*(n3-.5))}
-  return clamp(.3+.38*L+.16*(n-.5)+L*(.07*n3+R),0,1)}
+  const rel=S.bp.relief??1;return clamp(.3+.4*L+.16*(n-.5)*(1-.65*L*Math.min(1,rel))+L*(.03*n3*rel+R),0,1)}
 function meander(P,amp,seed){const pts=resample(P,3),n=pts.length;if(n<3)return P.map(p=>[f1(p[0]),f1(p[1])]);
   return pts.map((p,i)=>{if(i===0||i===n-1)return[f1(p[0]),f1(p[1])];const a=pts[i-1],b=pts[i+1],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,o=(vnoise(i/7,0,1e6,seed)-.5)*2*amp*Math.min(1,i/4,(n-1-i)/4);
     return[f1(p[0]-dy/L*o),f1(p[1]+dx/L*o)]}).filter((p,i)=>i%2===0||i===n-1)}
@@ -501,7 +501,7 @@ function buildBP(bp){if(!bp||typeof bp!=='object')throw new Error('Blueprint is 
   }finally{Object.assign(opt,o0)}
   fullRender();fitView();save()}
 function bpLabels(k){if(!S.bp||!disp.labels)return'';const C=compileBP(S.bp);let s='';
-  for(const l of C.labels){if(!l.text||l.kind==='water')continue;const big=l.kind==='land',fs=(big?15:l.kind==='water'?10:9)*k,[x,y]=l.at;
+  for(const l of C.labels){if(!l.text||l.kind==='water'||(l.kind==='range'&&k>.45))continue;const big=l.kind==='land',fs=(big?15:l.kind==='water'?10:9)*k,[x,y]=l.at;
     s+=`<text class="wlbl bpl${big?' big':''}" x="${f2(x)}" y="${f2(y)}" font-size="${f2(fs)}" stroke-width="${f2(fs*.4)}" text-anchor="middle">${esc(l.text.toUpperCase())}</text>`;
     if(l.sub)s+=`<text class="wlbl bpl" x="${f2(x)}" y="${f2(y+fs*1.15)}" font-size="${f2(fs*.62)}" stroke-width="${f2(fs*.3)}" text-anchor="middle">${esc(l.sub.toUpperCase())}</text>`}
   return s}
@@ -813,7 +813,7 @@ function genCityMap(o,seed,dens){const r=rng(seed);
     if(L<3)continue;const rect=dx?[dx>0?x+1:x-L,y,L,2]:[x,dy>0?y+1:y-L,2,L];lot(...rect,'pier');piers.push([x,y])}
   let topo='';if(useBP){let f=elev;for(let p=0;p<2;p++){const o=new Float32Array(f.length);for(let y=0;y<CH;y++)for(let x=0;x<CW;x++){let s2=0,n=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const X=x+dx,Y=y+dy;if(X<0||Y<0||X>=CW||Y>=CH)continue;s2+=f[Y*CW+X];n++}o[y*CW+x]=s2/n}f=o}
     for(const lv of[.84,.89,.94,.99])topo+=chainsD(contourGrid(f,CW,CH,CCS,lv))}
-  const walls=dists.filter(d=>d.perimeter).map(d=>{const P=[],k=28;for(let q=0;q<k;q++){const a=q/k*6.2832,rr=d.rad*(.92+.1*Math.sin(a*3+1.3)+.06*(r()-.5));P.push([f1(d.px+Math.cos(a)*rr),f1(d.py+Math.sin(a)*rr)])}return P});
+  const walls=dists.filter(d=>d.perimeter).map(d=>{const P=[],k=28;for(let q=0;q<k;q++){const a=q/k*6.2832;let rr=d.rad*(.92+.1*Math.sin(a*3+1.3)+.06*(r()-.5));for(let g=0;g<20&&wAt(d.px+Math.cos(a)*(rr+12),d.py+Math.sin(a)*(rr+12));g++)rr*=.94;P.push([f1(d.px+Math.cos(a)*rr),f1(d.py+Math.sin(a)*rr)])}return P});
   const pins=[];let pid=1;
   for(const d of dists){const inD=[];lots.forEach((L,i)=>{const lx=(L[0]+L[2]/2)*CCS,ly=(L[1]+L[3]/2)*CCS,q=Math.hypot(lx-d.px,ly-d.py)/d.rad;if(q<1&&!(meta[i]&&meta[i].name)&&(!meta[i]||meta[i].type!=='pier'))inD.push([i,L[2]*L[3],lx,ly])});
     inD.sort((a,b)=>b[1]-a[1]);
