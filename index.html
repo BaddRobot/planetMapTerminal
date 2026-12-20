@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
+[hidden]{display:none!important}
 :root{--ph:#7dffa0;--dim:rgba(125,255,160,.5);--faint:rgba(125,255,160,.2);--glow:rgba(125,255,160,.6);--bg:#020703;--panel:rgba(125,255,160,.05)}
 body.amber{--ph:#ffb84d;--dim:rgba(255,184,77,.5);--faint:rgba(255,184,77,.2);--glow:rgba(255,184,77,.6);--bg:#080401;--panel:rgba(255,184,77,.05)}
 body.white{--ph:#e6eeff;--dim:rgba(230,238,255,.5);--faint:rgba(230,238,255,.18);--glow:rgba(200,220,255,.5);--bg:#04050a;--panel:rgba(230,238,255,.05)}
@@ -163,7 +164,7 @@ body.viewer .adm{display:none!important}
 <header>
   <div class="brand"><b></b>PLANETARY SURVEY TERMINAL</div>
   <input id="pname" type="text" spellcheck="false" title="Planet designation (click to rename)">
-  <div class="hbtns"><button id="b-pl" class="pbtn" title="Show / hide left panel ( [ )">[</button><button id="b-refresh" title="Reload the latest map.json from the server">⟳ Refresh</button><button id="b-admin" title="Admin login">🔒 Log in</button><button class="adm" id="b-undo" title="Undo (Ctrl+Z)">↶ Undo</button><button class="adm" id="b-redo" title="Redo (Ctrl+Shift+Z)">↷ Redo</button><button class="adm" id="b-push" title="Push the map to GitHub (Ctrl+S)">▲ Push</button><button class="adm" id="b-data">Save / Load</button><button id="b-pr" class="pbtn" title="Show / hide right panel ( ] )">]</button></div>
+  <div class="hbtns"><button id="b-back" title="Back to the planet map (Esc)" hidden>◀ Planet</button><button id="b-pl" class="pbtn" title="Show / hide left panel ( [ )">[</button><button id="b-refresh" title="Reload the latest map.json from the server">⟳ Refresh</button><button id="b-admin" title="Admin login">🔒 Log in</button><button class="adm" id="b-undo" title="Undo (Ctrl+Z)">↶ Undo</button><button class="adm" id="b-redo" title="Redo (Ctrl+Shift+Z)">↷ Redo</button><button class="adm" id="b-push" title="Push the map to GitHub (Ctrl+S)">▲ Push</button><button class="adm" id="b-data">Save / Load</button><button id="b-pr" class="pbtn" title="Show / hide right panel ( ] )">]</button></div>
 </header>
 
 <aside id="left">
@@ -961,12 +962,12 @@ function openCity(id){const o=S.objs.find(x=>x.id===id);if(!o||o.t!=='city'||(!a
   if(!o.cmap){pushUndo();o.cmap=genCityMap(o,o.cseed||Math.floor(Math.random()*999999)+1,1);save()}
   setDims(o.cmap);
   hideTip();act=null;if(mode==='planet')planetView={...view};mode='city';cityId=id;csel={b:new Set(),pin:null};
-  $('#g-planet').style.display='none';$('#g-cityv').style.display='';$('#lp-planet').hidden=true;$('#lp-city').hidden=false;
+  $('#g-planet').style.display='none';$('#g-cityv').style.display='';$('#lp-planet').hidden=true;$('#lp-city').hidden=false;$('#b-back').hidden=false;
   $('#f-l1').textContent='X';$('#f-l2').textContent='Y';$('#f-lat').textContent=$('#f-lon').textContent='--';$('#f-objw').firstChild.textContent='BLDG ';
   $('#c-name').textContent=(o.name||'UNNAMED').toUpperCase();cmpuEl.value=S.mpu||80;cmpuEl.nextElementSibling.textContent=(S.mpu||80)+' m';$('#c-seed').value=o.cmap.seed;cdensEl.value=o.cmap.dens;cdensEl.nextElementSibling.textContent=(+o.cmap.dens).toFixed(2);
   setCTool(ctool);renderCity();fitView();cityInspector();cityIndex();cityLegend()}
 function closeCity(){if(mode!=='city')return;mode='planet';act=null;hideTip();const ci=cityId;cityId=null;
-  $('#g-planet').style.display='';$('#g-cityv').style.display='none';$('#lp-planet').hidden=false;$('#lp-city').hidden=true;
+  $('#g-planet').style.display='';$('#g-cityv').style.display='none';$('#lp-planet').hidden=false;$('#lp-city').hidden=true;$('#b-back').hidden=true;
   $('#f-l1').textContent='LAT';$('#f-l2').textContent='LON';$('#f-lat').textContent=$('#f-lon').textContent='--';$('#f-objw').firstChild.textContent='OBJ ';
   if(planetView){const r=svg.getBoundingClientRect(),cy=planetView.y+planetView.h/2;Object.assign(view,planetView);if(r.width){view.h=view.w*r.height/r.width;view.y=cy-view.h/2}}
   applyView();renderGrid();sel=S.objs.some(o=>o.id===ci)?ci:null;renderObjs();renderIndex();renderLegend();renderInspector();setTool(tool)}
@@ -1040,7 +1041,7 @@ $('#z-in').onclick=()=>zoomCenter(1/1.35);$('#z-out').onclick=()=>zoomCenter(1.3
 
 /* ---------- keyboard ---------- */
 addEventListener('keydown',e=>{const tg=e.target.tagName,typing=tg==='INPUT'||tg==='TEXTAREA'||tg==='SELECT';
-  if(e.key==='Escape'){if(typing)e.target.blur();else{act=null;closeModal();if(mode==='city'){csel={b:new Set(),pin:null};cityRefresh()}else select(null)}return}
+  if(e.key==='Escape'){if(typing)e.target.blur();else{act=null;const mo=modal.classList.contains('show')||am.classList.contains('show');closeModal();if(am.classList.contains('show'))closeAdmin();if(mode==='city'){if(!mo&&!csel.b.size&&csel.pin==null)closeCity();else{csel={b:new Set(),pin:null};cityRefresh()}}else select(null)}return}
   if(typing)return;const k=e.key.toLowerCase();
   if(e.key==='['&&!e.ctrlKey&&!e.metaKey){e.preventDefault();togglePanel('L');return}if(e.key===']'&&!e.ctrlKey&&!e.metaKey){e.preventDefault();togglePanel('R');return}
   if(!admin){if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.key===' '){spaceDown=true;e.preventDefault();return}
@@ -1067,7 +1068,7 @@ $('#tools').innerHTML=TOOLS.map(([t,l,k])=>`<button data-t="${t}" title="${l} ($
 $('#tools').onclick=e=>{const b=e.target.closest('button');if(b)setTool(b.dataset.t)};
 $('#ctools').innerHTML=CTOOLS.map(([t,l,k])=>`<button data-t="${t}" title="${l} (${k})">${l}<kbd>${k}</kbd></button>`).join('');
 $('#ctools').onclick=e=>{const b=e.target.closest('button');if(b)setCTool(b.dataset.t)};
-$('#c-back').onclick=closeCity;$('#c-merge').onclick=mergeSel;$('#c-split').onclick=splitSel;
+$('#c-back').onclick=closeCity;$('#b-back').onclick=closeCity;$('#c-merge').onclick=mergeSel;$('#c-split').onclick=splitSel;
 $('#index').addEventListener('click',e=>{if(mode!=='city')return;const cm=CM();const pd=e.target.closest('[data-pin]'),bd=e.target.closest('[data-bld]');
   if(pd){const q=cm.pins.find(x=>x.id==pd.dataset.pin);if(q){csel={b:new Set(),pin:q.id};cityRefresh();centerPt(q.x,q.y)}}
   else if(bd){const id=+bd.dataset.bld,f=CR.info.get(id);csel={b:new Set([id]),pin:null};cityRefresh();if(f)centerPt((f.sx/f.n+.5)*CCS,(f.sy/f.n+.5)*CCS)}});
