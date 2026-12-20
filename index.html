@@ -163,7 +163,7 @@ body.viewer .adm{display:none!important}
 <header>
   <div class="brand"><b></b>PLANETARY SURVEY TERMINAL</div>
   <input id="pname" type="text" spellcheck="false" title="Planet designation (click to rename)">
-  <div class="hbtns"><button id="b-pl" class="pbtn" title="Show / hide left panel ( [ )">[</button><button id="b-admin" title="Admin login">🔒 Log in</button><button class="adm" id="b-undo" title="Undo (Ctrl+Z)">↶ Undo</button><button class="adm" id="b-redo" title="Redo (Ctrl+Shift+Z)">↷ Redo</button><button class="adm" id="b-data">Save / Load</button><button id="b-pr" class="pbtn" title="Show / hide right panel ( ] )">]</button></div>
+  <div class="hbtns"><button id="b-pl" class="pbtn" title="Show / hide left panel ( [ )">[</button><button id="b-refresh" title="Reload the latest map.json from the server">⟳ Refresh</button><button id="b-admin" title="Admin login">🔒 Log in</button><button class="adm" id="b-undo" title="Undo (Ctrl+Z)">↶ Undo</button><button class="adm" id="b-redo" title="Redo (Ctrl+Shift+Z)">↷ Redo</button><button class="adm" id="b-data">Save / Load</button><button id="b-pr" class="pbtn" title="Show / hide right panel ( ] )">]</button></div>
 </header>
 
 <aside id="left">
@@ -1180,8 +1180,14 @@ renderLegend();setTool('select');
 const tryLocal=()=>{try{const s=localStorage.getItem(KEY);if(s){deserialize(s);return true}}catch(e){}return false};
 const tryPub=()=>{try{if(PUB&&PUB.map){deserialize(JSON.stringify(PUB.map));return true}}catch(e){}return false};
 applyRole(true);
+async function refreshMap(){const b=$('#b-refresh');b.disabled=true;b.textContent='⟳ Checking…';const sv=await fetchServer();b.disabled=false;b.textContent='⟳ Refresh';
+  if(!sv){toast(PUB&&PUB.map&&!SRV?'This copy has no map.json · showing the map published into the page':'No map.json found next to this page',5000);return}
+  const isNew=sv.txt!==srvText;srvText=sv.txt;PUB=sv.d;SRV=true;closeCity();hideTip();act=null;sel=null;csel={b:new Set(),pin:null};
+  if(admin){pushUndo();try{deserialize(JSON.stringify(PUB.map))}catch(e){undoS.pop();toast('Could not read map.json',5000);return}fullRender();fitView();saveNow();toast('Working copy replaced with the latest map.json · Undo to go back',6000)}
+  else{try{deserialize(JSON.stringify(PUB.map))}catch(e){toast('Could not read map.json',5000);return}fullRender();fitView();applyRole();toast(isNew?'▲ Survey updated':'Map reloaded · already up to date',4000)}}
+$('#b-refresh').onclick=refreshMap;
 async function pollServer(){const sv=await fetchServer();if(!sv||sv.txt===srvText)return;srvText=sv.txt;PUB=sv.d;SRV=true;
-  if(admin){toast('A newer map.json is on the server · Admin ▸ Load published map to use it',6000);return}
+  if(admin){toast('A newer map.json is on the server · press ⟳ Refresh to load it',6000);return}
   try{deserialize(JSON.stringify(PUB.map))}catch(e){return}csel={b:new Set(),pin:null};hideTip();act=null;fullRender();applyRole();toast('▲ Survey updated')}
 (async()=>{$('#hint').textContent='Loading survey…';const sv=await fetchServer();if(sv){PUB=sv.d;srvText=sv.txt;SRV=true}
   applyRole();
